@@ -1,0 +1,130 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: radial-gradient(circle at top, #26364d, #101722 65%);
+  color: #f8fafc;
+}
+
+.calculator {
+  width: min(100%, 360px);
+  padding: 24px;
+  border: 1px solid #3b4b60;
+  border-radius: 22px;
+  background: #182333;
+  box-shadow: 0 20px 55px #0008;
+}
+
+h1 {
+  margin: 0 0 18px;
+  text-align: center;
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+}
+
+#display {
+  width: 100%;
+  height: 78px;
+  margin-bottom: 18px;
+  padding: 12px 16px;
+  border: 1px solid #40516a;
+  border-radius: 12px;
+  outline: none;
+  background: #0c1420;
+  color: #fff;
+  font-size: clamp(1.7rem, 7vw, 2.2rem);
+  text-align: right;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+button {
+  min-height: 58px;
+  border: 0;
+  border-radius: 12px;
+  background: #29384c;
+  color: #f8fafc;
+  font-size: 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 120ms ease, filter 120ms ease, background 120ms ease;
+}
+
+button:hover {
+  filter: brightness(1.2);
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+.utility {
+  background: #46566b;
+}
+
+.operator {
+  background: #245b83;
+}
+
+.equals {
+  grid-row: span 2;
+  background: #f59e0b;
+  color: #1c1917;
+}
+
+.zero {
+  grid-column: span 2;
+}
+
+.hint {
+  margin: 16px 0 0;
+  color: #aab8c9;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 380px) {
+  .calculator {
+    padding: 18px;
+  }
+
+  .buttons {
+    gap: 8px;
+  }
+
+  button {
+    min-height: 54px;
+  }
+}
